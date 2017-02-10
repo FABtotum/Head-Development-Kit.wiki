@@ -62,7 +62,7 @@ enable serial communication for it you can enter the following command:
 
     M563 P0 S1
 
-You can ensure the tool configuration #0 is active by issuing a
+You can make sure that tool configuration #0 is active by issuing a
 
     T0
 
@@ -74,19 +74,19 @@ settings are automatically applied, upon successful execution of the
 Serial communication
 --------------------
 
-To ease communication with new peripherals and toolheads, new version 
-of FABlin make available multiple communication interfaces and supports 
+To ease communication with new peripherals and toolheads, the development version
+of FABlin make available multiple communication interfaces, and supports 
 configuring of communication parameters at run-time. You can fiddle 
-with configuration while developing a custom head without the need to 
-hack through FABlin's source code, recompile or reflash it. 
+with this parameters while developing a custom head without the need to 
+hack through FABlin's source code, recompile, or reflash it. 
 
 
 ### Internal interfaces
 
-Interfaces **0 to 3** are reserved for TOTUMduino onboard hardware 
+Interface numbers **0 to 3** are reserved for TOTUMduino onboard hardware 
 serial interfaces, 0 being the main serial interface through which 
-TOTUMduino and the system board (Raspberry PI 1/3) exchange data. At 
-present this inteface has a hard-wired configuration and cannot be 
+TOTUMduino and the system board (Raspberry Pi) exchange data. At 
+present this interface has a hard-wired configuration and cannot be 
 changed by the user.
 
 
@@ -106,8 +106,8 @@ transmitting and receiving pins:
  - Transmitting: 11, 20, 21, 67
 
 You can se how these pins are mapped on the Head Development Board in 
-the [HDB Cheatsheet](hdb_cheatsheet.pdf). In general, the best 
-performance will be given by choosing the couples 11/20 or 11/21.
+the [HDB Cheatsheet](/FABtotum/Head-Development-Kit/blob/master/Documentation/hdb_cheatsheet.pdf).
+In general, you'll get the best performance using the couples 11/20 or 11/21.
 
 Recognized baudrates for the interface are:
 
@@ -115,43 +115,43 @@ Recognized baudrates for the interface are:
 
 however, you'll get the best result with values comprised between 9600 
 and 38400. Moreover, due to the particular implementation of this 
-serial interface, the higher the baudrate the better, so to minimize 
-delays in firmware operation. Again, refer to the cheatsheet and keep 
-it at hand when experimenting with smart heads.
+serial interface, the higher the baudrate the better, beacuse in that way
+you'll minimize delays in firmware execution during receiving or transmitting.
+Again, refer to the cheatsheet and keep it at hand when experimenting with smart heads.
 
 
 Communicating with the head
 ---------------------------
 
-When all is set you can send lines of text to the head, where they will 
-be read and parsed by the firmware you have flashed onto it. The head 
+When all is set you can send lines of text to the head, where your listening
+firmware will possibly parse and take action accordingly. The head 
 firmware, in turn, can respond with some output which will be reported 
 back to the user inside FABlin's output.
 
 Text can be sent one line at a time with a dedicated g-code command you 
-can mix freely with orthe commands sent to the machine. Alternatively, 
-with a variant of the same command, you can enable a text _forwarding_ 
-mode in which normal FABlin parsing of input is bypassed altogether and 
+can intermix freely with other commands sent to the machine. Alternatively, 
+with a variant of the same command, you can enable a text _forwarding 
+mode_, by which normal FABlin parsing of input is bypassed altogether and 
 everything you enter is transmitted as-is to the smart head, again, on 
 a line-wise base.
 
-By choosing the first option, to send a line of text to the head, you 
-may, for instance, enter the following command:
+If you choose the first option, you want to send the characters `my_cmd`
+to the head, you'll enter the following command:
 
-    M790 P0 "my_cmd"
+    M790 P4 "my_cmd"
 
 If you want to enable text-forwarding mode, you just specify the 
-interface number with no text after it, eg.: `M790 P0`. To exit 
+interface number with no text after it, e.g.: `M790 P4`. To exit 
 text-forwarding, a line containing only a dot must be present in 
 the input (sounds too much like SMTP...?). Namely:
 
-    M790 P0
+    M790 P4
     first line sent
     second line sent
     next line will stop forwarding
     .
 
-More details for this and the other commands involved in development and
-use of smart heads are given in the next section.
+A complete reference for this and the other commands involved in development and
+use of smart heads are given in the other sections of the wiki.
 
 Happy hacking!
