@@ -16,18 +16,18 @@ development of custom heads.
 
 ### M563: Define tool configuration
 
-This command let you define up to three different configurations for 
+This command let you define different configurations for 
 the peripherals available on the FABtotum.
 
 __Parameters__
 
- - `Pnnn` Tool configuration number (0-2)
+ - `Pnnn` Tool configuration number (Only `0` is supported and accepted at the moment)
  - `Snnn` Enable (1) or disable (0) serial communication
 
-__Outpout__
+__Output__
 
- - When a configuration is gigen, a _ok_ is returned for confirmation.
- - When no configration is given the current configurations are
+ - When a configuration is given, a _ok_ is returned for confirmation.
+ - When no configuration is given the current configurations are
    returned.
 
 Each configuration defines a logical _tool_. A tool configuration can 
