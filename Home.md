@@ -6,5 +6,5 @@ In the wiki you'll find detailed explanations for the [[g-code commands|G code]]
 The general flow of developing custom smart heads is this:
 
 1. Wire you hardware to the hdb according to the [cheatsheet](/FABtotum/Head-Development-Kit/blob/master/Documentation/hdb_cheatsheet.pdf)
-2. Install head
+2. Install head on FABtotum Personal Configurator
 3. Setup head and communication parameters in FABlin
