@@ -99,11 +99,11 @@ on the fly even when the interface is already active, in which case it
 will be reinitialized.
 
 Interface 4 can use the following pins on the TOTUMduino as 
-transmitting and receiving pins:
+transmitting and receiving pins (shown with their HDB names):
 
- - Receiving: 11, 67
+ - Receiving: 11 (SERVO PWM), 67 (THERM +)
 
- - Transmitting: 11, 20, 21, 67
+ - Transmitting: 11, 20 (I2C SDA), 21 (I2C SCL), 67
 
 You can se how these pins are mapped on the Head Development Board in 
 the [HDB Cheatsheet](/FABtotum/Head-Development-Kit/blob/master/Documentation/hdb_cheatsheet.pdf).
