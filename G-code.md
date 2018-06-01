@@ -7,10 +7,10 @@ In this page we give a summary of new and existing g-code commands and commands 
 development of custom heads.
 
 #### Command index:
-- M563: [Define tool configuration](#m563-define-tool-configuration)
-- M575: [Set serial communication parameters](#m575-set-serial-communication-parameters)
-- M790: [Send text to head](#m790-send-text-to-head)
-- M793: [Read or set the installed head id](#m793-read-or-set-installed-head-id)
+- M563: [Define tool configuration](http://fabtotum.github.io/FABlin/#File:Marlin_main.cpp:M563)
+- M575: [Set serial communication parameters](http://fabtotum.github.io/FABlin/#File:Marlin_main.cpp:M575)
+- M790: [Send text to head](http://fabtotum.github.io/FABlin/#File:Marlin_main.cpp:M790)
+- M793: [Read or set the installed head id](http://fabtotum.github.io/FABlin/#File:Marlin_main.cpp:M793)
 
 ---
 
